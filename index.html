@@ -3,97 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Ławka Trenera – polski menedżer piłkarski.">
+<meta name="theme-color" content="#080c10">
+<meta name="description" content="Ławka Trenera – niezależny polski menedżer piłkarski.">
 <title>Ławka Trenera | Oficjalna strona</title>
+<link rel="icon" type="image/png" href="logo.png">
 
 <style>
 :root {
     --green: #9dff00;
-    --dark: #080c10;
+    --bg: #080c10;
     --card: #121820;
     --text: #f1f5f9;
     --muted: #9ca3af;
+    --border: #26332b;
 }
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
 }
 
 body {
-    background: var(--dark);
+    background: var(--bg);
     color: var(--text);
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.65;
 }
 
 nav {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(8,12,16,0.96);
-    border-bottom: 1px solid #26312a;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-    padding: 20px 6%;
-    gap: 15px;
+    gap: 20px;
+    padding: 14px 6%;
+    background: #080c10f2;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
 }
 
-.logo {
-    color: var(--green);
-    font-size: 24px;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-weight: 900;
-    letter-spacing: 2px;
-}
-
-nav a {
-    color: white;
+    color: var(--green);
     text-decoration: none;
-    margin-right: 18px;
-    font-size: 14px;
+    letter-spacing: 1px;
 }
 
-nav a:hover {
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .2s;
+}
+
+.links a:hover {
     color: var(--green);
 }
 
 .hero {
-    min-height: 85vh;
+    position: relative;
+    min-height: 90vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     text-align: center;
-    padding: 60px 20px;
+    padding: 70px 20px;
     background:
         radial-gradient(ellipse at center,
-        #203510 0%, transparent 65%),
-        repeating-linear-gradient(90deg,
-        transparent 0px, transparent 79px,
-        #ffffff05 80px);
+        #263f16, transparent 70%);
+}
+
+.pitch {
+    position: absolute;
+    inset: 12%;
+    border: 2px solid #9dff0015;
+    border-radius: 8px;
+    transform: perspective(600px) rotateX(35deg);
+    animation: pitchGlow 7s infinite alternate;
+    pointer-events: none;
+}
+
+.pitch::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    border-left: 2px solid #9dff0025;
+}
+
+.pitch::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid #9dff0025;
+    border-radius: 50%;
 }
 
 .hero-content {
-    animation: entrance 1s ease;
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    animation: enter 1s ease;
+}
+
+.hero-logo {
+    width: clamp(150px, 24vw, 260px);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 30px #9dff0050);
+    margin-bottom: 20px;
+    animation: float 5s ease-in-out infinite;
 }
 
 .badge {
     display: inline-block;
-    padding: 7px 18px;
     border: 1px solid var(--green);
     color: var(--green);
+    background: #9dff0009;
+    padding: 7px 17px;
     border-radius: 30px;
     font-size: 12px;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
 }
 
 h1 {
-    font-size: clamp(45px, 9vw, 110px);
-    line-height: 1.1;
+    font-size: clamp(45px, 8vw, 100px);
     font-weight: 900;
+    line-height: 1;
     margin: 25px 0;
 }
 
@@ -103,9 +168,9 @@ h1 span {
 
 .hero p {
     color: var(--muted);
-    font-size: 20px;
-    max-width: 700px;
-    margin: 20px auto;
+    font-size: 19px;
+    max-width: 650px;
+    margin: 18px auto;
 }
 
 .button {
@@ -114,10 +179,10 @@ h1 span {
     color: #080c10;
     padding: 15px 28px;
     border-radius: 8px;
-    font-weight: bold;
     text-decoration: none;
-    margin: 10px 5px;
-    transition: 0.25s;
+    font-weight: 800;
+    margin: 8px;
+    transition: .25s;
 }
 
 .button:hover {
@@ -131,14 +196,38 @@ h1 span {
     border: 1px solid var(--green);
 }
 
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    background: #10161c;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 35px 7%;
+    gap: 25px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 32px;
+    color: var(--green);
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
 section {
+    max-width: 1400px;
+    margin: auto;
     padding: 85px 7%;
-    scroll-margin-top: 120px;
+    scroll-margin-top: 130px;
 }
 
 h2 {
-    font-size: clamp(30px, 5vw, 44px);
-    margin-bottom: 15px;
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 12px;
 }
 
 .subtitle {
@@ -148,22 +237,22 @@ h2 {
 
 .grid {
     display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 22px;
 }
 
 .card {
-    background: var(--card);
-    border: 1px solid #26312a;
+    background: linear-gradient(145deg, #151d25, #10151b);
+    border: 1px solid var(--border);
     padding: 30px;
     border-radius: 14px;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .card:hover {
     border-color: var(--green);
     transform: translateY(-5px);
+    box-shadow: 0 8px 30px #0005;
 }
 
 .card h3 {
@@ -176,17 +265,17 @@ h2 {
 }
 
 .icon {
-    font-size: 35px;
+    font-size: 36px;
 }
 
 .status {
     display: inline-block;
     color: var(--green);
-    background: #9dff0010;
+    background: #9dff0012;
     padding: 5px 12px;
-    border-radius: 6px;
+    border-radius: 5px;
     font-size: 12px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .roadmap {
@@ -195,10 +284,24 @@ h2 {
 }
 
 .milestone {
+    position: relative;
     background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
     padding: 25px;
-    border-radius: 10px;
     margin-bottom: 20px;
+}
+
+.milestone::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 30px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 15px #9dff0050;
 }
 
 .milestone h3 {
@@ -209,43 +312,122 @@ h2 {
     color: var(--muted);
 }
 
+.progress-track {
+    background: #26312a;
+    height: 8px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #438b00, var(--green));
+    border-radius: 20px;
+}
+
+.progress-fill.active {
+    width: 35%;
+    animation: working 2s infinite alternate;
+}
+
+.progress-fill.planned {
+    width: 0;
+}
+
+details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--text);
+}
+
+details[open] summary {
+    color: var(--green);
+}
+
+details p {
+    color: var(--muted);
+    padding-top: 12px;
+}
+
 .center {
     text-align: center;
 }
 
 footer {
-    border-top: 1px solid #26312a;
-    padding: 35px 20px;
+    border-top: 1px solid var(--border);
+    padding: 45px 20px;
     text-align: center;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
 }
 
-@keyframes entrance {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+footer img {
+    width: 80px;
+    border-radius: 50%;
+    margin-bottom: 15px;
 }
 
-@media (max-width: 600px) {
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .65s, transform .65s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes pitchGlow {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+@keyframes working {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 700px) {
     nav {
         position: relative;
         justify-content: center;
-        text-align: center;
     }
 
-    nav a {
-        display: inline-block;
-        margin: 5px 8px;
+    .links {
+        justify-content: center;
+        gap: 12px;
     }
 
     section {
-        padding: 50px 5%;
+        padding: 55px 5%;
+    }
+
+    .hero {
+        min-height: 80vh;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -255,6 +437,11 @@ footer {
         transition: none !important;
         scroll-behavior: auto !important;
     }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
 </style>
 </head>
@@ -262,20 +449,32 @@ footer {
 <body>
 
 <nav>
-    <div class="logo">⚽ ŁAWKA TRENERA</div>
+    <a class="brand" href="#home">
+        <img src="logo.png" alt="Logo Ławki Trenera">
+        ŁAWKA TRENERA
+    </a>
 
-    <div>
+    <div class="links">
         <a href="#home">Start</a>
         <a href="#game">O grze</a>
         <a href="#news">Aktualności</a>
         <a href="#roadmap">Roadmapa</a>
         <a href="#mods">Mody</a>
+        <a href="#faq">FAQ</a>
         <a href="#community">Społeczność</a>
     </div>
 </nav>
 
 <header class="hero" id="home">
+    <div class="pitch"></div>
+
     <div class="hero-content">
+
+        <img class="hero-logo"
+             src="logo.png"
+             alt="Ławka Trenera">
+
+        <br>
 
         <div class="badge">
             NIEZALEŻNA POLSKA GRA
@@ -283,15 +482,12 @@ footer {
 
         <h1>ŁAWKA<br><span>TRENERA</span></h1>
 
-        <p>
-            Twoja drużyna. Twoja taktyka.
-            Twoja historia.
-        </p>
+        <p>Twoja drużyna. Twoja taktyka. Twoja historia.</p>
 
         <p>
-            Rozpocznij karierę trenerską i poprowadź
-            swój klub od niższych lig na szczyt
-            piłkarskiego świata.
+            Rozpocznij karierę trenerską.
+            Zbuduj własną drużynę i poprowadź ją
+            od niższych lig na szczyt futbolu.
         </p>
 
         <a class="button" href="#download">
@@ -305,11 +501,35 @@ footer {
     </div>
 </header>
 
+<div class="stats">
+    <div class="stat">
+        <strong>2D/3D</strong>
+        <span>Silnik meczowy</span>
+    </div>
+
+    <div class="stat">
+        <strong>5</strong>
+        <span>Poziomów ligowych</span>
+    </div>
+
+    <div class="stat">
+        <strong>0 zł</strong>
+        <span>Planowana cena Alpha</span>
+    </div>
+
+    <div class="stat">
+        <strong>PL</strong>
+        <span>Polska wersja językowa</span>
+    </div>
+</div>
+
 <section id="game">
-    <h2>Prawdziwe emocje. Twoje decyzje.</h2>
+
+    <h2>Futbol w Twoich rękach.</h2>
 
     <p class="subtitle">
-        Zbuduj drużynę i zostań legendą trenerskiej ławki.
+        Każda decyzja ma znaczenie.
+        Każdy mecz to nowa historia.
     </p>
 
     <div class="grid">
@@ -318,26 +538,26 @@ footer {
             <div class="icon">⚽</div>
             <h3>Silnik meczowy 2D i 3D</h3>
             <p>
-                Obserwuj spotkania w 2D oraz
-                najważniejsze akcje w widoku 3D.
+                Obserwuj mecze w 2D,
+                a najważniejsze akcje w widoku 3D.
             </p>
         </article>
 
         <article class="card">
             <div class="icon">📋</div>
-            <h3>Zaawansowana taktyka</h3>
+            <h3>Taktyka</h3>
             <p>
-                Ustawiaj formacje, role zawodników
-                i własny styl gry.
+                Twórz formacje, ustawiaj role
+                i opracuj własny styl gry.
             </p>
         </article>
 
         <article class="card">
             <div class="icon">🏆</div>
-            <h3>Polski futbol</h3>
+            <h3>Polski system ligowy</h3>
             <p>
-                Rozgrywki inspirowane polskim
-                systemem ligowym aż do IV ligi.
+                Rozgrywki inspirowane polskim futbolem,
+                aż do IV ligi.
             </p>
         </article>
 
@@ -345,8 +565,8 @@ footer {
             <div class="icon">💰</div>
             <h3>Transfery i finanse</h3>
             <p>
-                Zarządzaj budżetem, składem
-                i przyszłością swojego klubu.
+                Zarządzaj budżetem i buduj
+                przyszłość swojej drużyny.
             </p>
         </article>
 
@@ -354,17 +574,17 @@ footer {
             <div class="icon">👔</div>
             <h3>Kariera trenerska</h3>
             <p>
-                Rozpocznij jako bezrobotny trener
-                lub obejmij wybraną drużynę.
+                Obejmij wybrany klub
+                lub rozpocznij jako bezrobotny trener.
             </p>
         </article>
 
         <article class="card">
             <div class="icon">🧩</div>
-            <h3>Twój świat futbolu</h3>
+            <h3>Modyfikacje</h3>
             <p>
                 Planowana obsługa własnych
-                baz danych i modyfikacji.
+                baz danych i grafik.
             </p>
         </article>
 
@@ -372,78 +592,100 @@ footer {
 </section>
 
 <section id="news">
+
     <h2>Aktualności</h2>
 
     <p class="subtitle">
-        Śledź rozwój Ławki Trenera.
+        Najnowsze informacje z rozwoju gry.
     </p>
 
-    <article class="card">
-        <div class="status">14 GRUDNIA 2026</div>
+    <div class="grid">
 
-        <h3>Powstaje oficjalna strona gry!</h3>
+        <article class="card">
+            <div class="status">14 GRUDNIA 2026</div>
+            <h3>Oficjalna strona wystartowała!</h3>
+            <p>
+                Ławka Trenera ma już własną
+                stronę internetową.
+            </p>
+        </article>
 
-        <p>
-            Ławka Trenera jest obecnie w fazie rozwoju.
-            Trwają prace nad silnikiem meczowym,
-            animacjami oraz przygotowaniem pierwszej
-            publicznej wersji Alpha.
-        </p>
-    </article>
+        <article class="card">
+            <div class="status">W ROZWOJU</div>
+            <h3>Prace nad silnikiem meczowym</h3>
+            <p>
+                Priorytetem są poprawki zachowania
+                zawodników oraz synchronizacji 2D i 3D.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="status">PLANOWANE</div>
+            <h3>Wsparcie modyfikacji</h3>
+            <p>
+                Planowany jest system importowania
+                własnych baz danych.
+            </p>
+        </article>
+
+    </div>
 </section>
 
 <section id="roadmap">
+
     <h2>Roadmapa rozwoju</h2>
 
     <p class="subtitle">
-        Zobacz, w jakim kierunku rozwija się gra.
+        Planowane etapy przed premierą i po niej.
     </p>
 
     <div class="roadmap">
 
         <article class="milestone">
-            <div class="status">W ROZWOJU</div>
-            <h3>Etap 1 – Silnik meczowy</h3>
+            <div class="status">W TRAKCIE PRAC</div>
+            <h3>01 — Silnik meczowy</h3>
             <p>
-                Poprawki drugiej połowy,
-                zachowania zawodników i synchronizacji
-                widoków 2D oraz 3D.
+                Naprawa drugiej połowy,
+                animacji i synchronizacji widoków.
+            </p>
+            <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill active"></div>
+            </div>
+        </article>
+
+        <article class="milestone">
+            <div class="status">PLANOWANE</div>
+            <h3>02 — Baza danych i mody</h3>
+            <p>
+                Fikcyjne kluby, własne herby,
+                import zewnętrznych baz danych.
             </p>
         </article>
 
         <article class="milestone">
             <div class="status">PLANOWANE</div>
-            <h3>Etap 2 – Baza danych</h3>
+            <h3>03 — Publiczna Alpha</h3>
             <p>
-                Fikcyjne kluby, własne herby
-                i system importowania modyfikacji.
+                Testy i pierwsza darmowa
+                wersja gry dla systemu Windows.
             </p>
         </article>
 
         <article class="milestone">
             <div class="status">PLANOWANE</div>
-            <h3>Etap 3 – Publiczna Alpha</h3>
-            <p>
-                Pierwsza darmowa wersja gry
-                dostępna dla społeczności.
-            </p>
-        </article>
-
-        <article class="milestone">
-            <div class="status">PLANOWANE</div>
-            <h3>Etap 4 – Rozwój kariery</h3>
+            <h3>04 — Rozbudowa kariery</h3>
             <p>
                 Telefon trenera, wydarzenia,
-                relacje i rozbudowa świata gry.
+                relacje i dynamiczny świat futbolu.
             </p>
         </article>
 
         <article class="milestone">
             <div class="status">PLANOWANE</div>
-            <h3>Etap 5 – Rozwój grafiki</h3>
+            <h3>05 — Nowa oprawa graficzna</h3>
             <p>
-                Ulepszone modele 3D, animacje,
-                stadiony i oprawa meczowa.
+                Ulepszone modele 3D,
+                animacje i stadiony.
             </p>
         </article>
 
@@ -451,56 +693,172 @@ footer {
 </section>
 
 <section id="mods">
-    <h2>Modyfikacje</h2>
 
-    <div class="card">
-        <div class="icon">🧩</div>
+    <h2>Twój własny świat futbolu</h2>
 
-        <h3>Stwórz własny świat futbolu</h3>
+    <p class="subtitle">
+        Planowany system modyfikacji.
+    </p>
 
-        <p>
-            W przyszłości gracze będą mogli importować
-            własne bazy danych, nazwy klubów,
-            zawodników oraz grafiki, do których
-            posiadają odpowiednie prawa.
-        </p>
+    <div class="grid">
 
-        <br>
+        <article class="card">
+            <div class="icon">🌐</div>
+            <h3>Import przez link</h3>
+            <p>
+                Pobieranie kompatybilnych
+                paczek danych z internetu.
+            </p>
+        </article>
 
-        <div class="status">W PRZYGOTOWANIU</div>
+        <article class="card">
+            <div class="icon">📁</div>
+            <h3>Import z dysku</h3>
+            <p>
+                Instalowanie własnych paczek
+                klubów, zawodników i grafik.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="icon">🎨</div>
+            <h3>Personalizacja</h3>
+            <p>
+                Zmieniaj nazwy i wygląd klubów
+                przy użyciu materiałów, do których
+                posiadasz odpowiednie prawa.
+            </p>
+        </article>
+
     </div>
+</section>
+
+<section id="changelog">
+
+    <h2>Historia aktualizacji</h2>
+
+    <p class="subtitle">
+        Najważniejsze zmiany w projekcie.
+    </p>
+
+    <article class="card">
+        <div class="status">STRONA WWW 2.0</div>
+        <h3>Nowa oprawa oficjalnej strony</h3>
+        <p>
+            Dodano logo, animowane tło,
+            rozbudowaną roadmapę,
+            historię aktualizacji i FAQ.
+        </p>
+    </article>
+
+</section>
+
+<section id="faq">
+
+    <h2>Najczęściej zadawane pytania</h2>
+
+    <p class="subtitle">
+        Wszystko, co warto wiedzieć przed premierą.
+    </p>
+
+    <details>
+        <summary>Czy gra będzie darmowa?</summary>
+        <p>
+            Pierwsza publiczna wersja Alpha
+            jest planowana jako darmowa.
+        </p>
+    </details>
+
+    <details>
+        <summary>Kiedy odbędzie się premiera?</summary>
+        <p>
+            Dokładna data nie została jeszcze ustalona.
+            Gra zostanie udostępniona po najważniejszych
+            poprawkach i testach.
+        </p>
+    </details>
+
+    <details>
+        <summary>Na jakich urządzeniach zagram?</summary>
+        <p>
+            Pierwsza wersja jest przygotowywana
+            na komputery z systemem Windows.
+        </p>
+    </details>
+
+    <details>
+        <summary>Czy gra będzie po polsku?</summary>
+        <p>
+            Tak. Podstawowym językiem gry jest polski.
+        </p>
+    </details>
+
+    <details>
+        <summary>Czy będą prawdziwe kluby?</summary>
+        <p>
+            Domyślna baza ma zawierać fikcyjne kluby.
+            Planowany jest import własnych,
+            zgodnych z prawem modyfikacji.
+        </p>
+    </details>
+
+    <details>
+        <summary>W jakim silniku powstaje gra?</summary>
+        <p>
+            Ławka Trenera powstaje w silniku Godot.
+        </p>
+    </details>
+
 </section>
 
 <section class="center" id="download">
-    <h2>Gotowy na pierwsze spotkanie?</h2>
+
+    <h2>Rozpocznij swoją karierę</h2>
 
     <p class="subtitle">
-        Pierwsza publiczna wersja Alpha jest
-        w przygotowaniu.
+        Pierwsza publiczna Alpha jest w przygotowaniu.
     </p>
 
     <div class="badge">
-        WINDOWS • PLANOWANA DARMOWA PREMIERA
+        WINDOWS • DARMOWA ALPHA
     </div>
+
+    <br><br>
+
+    <p>Data premiery zostanie ogłoszona po zakończeniu testów.</p>
+
 </section>
 
 <section class="center" id="community">
+
     <h2>Dołącz do społeczności</h2>
 
     <p class="subtitle">
-        Dziel się pomysłami, zgłaszaj błędy
-        i twórz przyszłość Ławki Trenera.
+        Pomóż rozwijać przyszłość Ławki Trenera.
     </p>
 
-    <div class="card">
+    <article class="card">
         <div class="icon">💬</div>
         <h3>Oficjalny Discord</h3>
-        <p>Serwer społecznościowy w przygotowaniu.</p>
-    </div>
+        <p>
+            Dyskusje, propozycje, zgłaszanie błędów
+            i dzielenie się historiami z kariery.
+        </p>
+        <br>
+        <div class="badge">W PRZYGOTOWANIU</div>
+    </article>
+
 </section>
 
 <footer>
+
+    <img src="logo.png" alt="Logo gry">
+
     <p>© 2026 Ławka Trenera</p>
+
+    <p>Twoja drużyna. Twoja taktyka. Twoja historia.</p>
+
+    <br>
 
     <p>
         Niezależny projekt gry menedżerskiej.
@@ -508,8 +866,28 @@ footer {
         i organizacjami piłkarskimi.
     </p>
 
-    <p>Stworzono z pasji do futbolu.</p>
 </footer>
+
+<script>
+if ("IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(".card, .milestone, section h2")
+        .forEach(element => {
+            element.classList.add("reveal");
+            observer.observe(element);
+        });
+}
+</script>
 
 </body>
 </html>
